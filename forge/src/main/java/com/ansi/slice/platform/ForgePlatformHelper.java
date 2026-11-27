@@ -8,7 +8,7 @@ import com.ansi.slice.SliceClient;
 import net.minecraft.client.player.LocalPlayer;
 import java.lang.reflect.Field;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 public class ForgePlatformHelper implements IPlatformHelper {
 
@@ -67,7 +67,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
             }
 
             long windowHandle = windowHandleField.getLong(window);
-            GLFW.glfwSetCursorPos(windowHandle, centerX, centerY);
+            SDLMouse.SDL_WarpMouseInWindow(windowHandle, (float) centerX, (float) centerY);
         } catch (Exception e) {
             Constants.LOG.error("Failed to center cursor", e);
         }

@@ -14,7 +14,7 @@ public class Slice {
 
     public Slice(IEventBus modEventBus, ModContainer modContainer) {
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.CONFIG_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CONFIG_SPEC);
         modEventBus.register(configHandler);
 
         modEventBus.addListener(KeyBindings::onRegisterKeyMappings);

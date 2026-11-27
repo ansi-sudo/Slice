@@ -1,6 +1,6 @@
 package com.ansi.slice.platform;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import java.lang.reflect.Field;
 
 
@@ -53,7 +53,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             }
 
             long windowHandle = windowHandleField.getLong(window);
-            GLFW.glfwSetCursorPos(windowHandle, centerX, centerY);
+            SDLMouse.SDL_WarpMouseInWindow(windowHandle, (float) centerX, (float) centerY);
         } catch (Exception e) {
             Constants.LOG.error("Failed to center cursor", e);
         }

@@ -3,7 +3,6 @@ package com.ansi.slice;
 import java.util.Objects;
 
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
 
 import com.ansi.slice.handlers.RadialMenuHandler;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -25,8 +24,8 @@ public class KeyBindings {
     @NotNull
     public static final KeyMapping OPEN_RADIAL_MENU = new KeyMapping(
         "key.slice.open_radial_menu",
-        InputConstants.Type.KEYSYM,
-        GLFW.GLFW_KEY_R,
+        InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_R,
         CATEGORY_OBJECT,
         0
     );
@@ -35,7 +34,7 @@ public class KeyBindings {
     public static final KeyMapping CLICK_TO_SELECT = new KeyMapping(
         "key.slice.click_to_select",
         InputConstants.Type.MOUSE,
-        GLFW.GLFW_MOUSE_BUTTON_1,
+        InputConstants.MOUSE_BUTTON_LEFT,
         CATEGORY_OBJECT,
         0
     );
@@ -43,8 +42,8 @@ public class KeyBindings {
     @NotNull
     public static final KeyMapping SWAP_TO_OFFHAND = new KeyMapping(
         "key.slice.swap_to_offhand",
-        InputConstants.Type.KEYSYM,
-        GLFW.GLFW_KEY_F,
+        InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_F,
         CATEGORY_OBJECT,
         0
     );
@@ -79,9 +78,7 @@ public class KeyBindings {
             return;
         }
 
-        boolean isKeyDown = InputConstants.isKeyDown(
-            Constants.MINECRAFT.getWindow(),
-            GLFW.GLFW_KEY_F
+        boolean isKeyDown = InputConstants.isKeyDown(InputConstants.KEY_F
         );
 
         if (SWAP_TO_OFFHAND_Privious_State == isKeyDown) return;

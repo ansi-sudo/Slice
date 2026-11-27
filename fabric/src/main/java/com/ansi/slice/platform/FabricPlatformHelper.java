@@ -9,7 +9,7 @@ import com.ansi.slice.platform.services.IPlatformHelper;
 import com.mojang.blaze3d.platform.Window;
 
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 public class FabricPlatformHelper implements IPlatformHelper {
 
@@ -56,7 +56,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
             if (windowHandleField != null) {
                 long handle = windowHandleField.getLong(window);
-                GLFW.glfwSetCursorPos(handle, window.getScreenWidth() / 2.0, window.getScreenHeight() / 2.0);
+                SDLMouse.SDL_WarpMouseInWindow(handle, (float) (window.getScreenWidth() / 2.0), (float) (window.getScreenHeight() / 2.0));
             }
         } catch (Exception e) {
             Constants.LOG.error("Failed to center cursor via reflection", e);
