@@ -1,0 +1,1 @@
+- Remove the `Swap to offhand` keybind in favour of the vanilla `Swap Item With Offhand` keybind

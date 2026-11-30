@@ -1,0 +1,2 @@
+- Remove the `Swap to offhand` keybind in favour of the vanilla `Swap Item With Offhand` keybind
+- Fix suppressed inputs being queued while the menu is open and firing once it closes
