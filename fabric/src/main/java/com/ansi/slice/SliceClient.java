@@ -34,7 +34,6 @@ public class SliceClient implements ClientModInitializer {
 
         KeyMappingHelper.registerKeyMapping(KeyBindings.CLICK_TO_SELECT);
         KeyMappingHelper.registerKeyMapping(KeyBindings.OPEN_RADIAL_MENU);
-        KeyMappingHelper.registerKeyMapping(KeyBindings.SWAP_TO_OFFHAND);
 
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -44,7 +43,6 @@ public class SliceClient implements ClientModInitializer {
             }
             KeyBindings.handleOpenRadialMenu();
             KeyBindings.handleClickToSelect();
-            KeyBindings.handleSwapToOffhand();
         });
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {

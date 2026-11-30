@@ -15,6 +15,7 @@ minecraft {
     runs {
         configureEach {
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            args '-mixin.config=slice.client.mixins.json'
         }
         register('client') {
             workingDir = layout.projectDirectory.dir('runs/client')
@@ -57,7 +58,6 @@ jar {
             'Implementation-Version': version,
             'Implementation-Vendor' : mod_author,
             'MixinConfigs'          : 'slice.client.mixins.json',
-            'MixinConnector'        : 'com.ansi.slice.SliceMixinConnector',
         ])
     }
 }

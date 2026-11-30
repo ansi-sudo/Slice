@@ -45,6 +45,7 @@ loom {
             setConfigName('Fabric Client')
             ideConfigGenerated(true)
             runDir('runs/client')
+            mArg '-XX:TieredStopAtLevel=1'
         }
         server {
             server()

@@ -4,9 +4,12 @@ import com.ansi.slice.GlobalConfig;
 import com.ansi.slice.platform.Services;
 import com.ansi.slice.Constants;
 
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.InventoryMenu;
 
 public class RadialMenuHandler {
     public static boolean isMenuOpen = false;
@@ -25,6 +28,7 @@ public class RadialMenuHandler {
 
     public static void closeMenu() {
         isMenuOpen = false;
+        discardQueuedClicks();
         Constants.MINECRAFT.mouseHandler.grabMouse();
 
         Services.PLATFORM.derenderMenu();
@@ -34,18 +38,27 @@ public class RadialMenuHandler {
         Services.PLATFORM.centerCursor();
     }
 
+    private static void discardQueuedClicks() {
+        for (KeyMapping mapping : Constants.MINECRAFT.options.keyMappings) {
+            while (mapping.consumeClick()) {}
+        }
+    }
+
     public static void handleOffhandSwap() {
-        if (hoveredSlot < 0)
-            return;
+        LocalPlayer player = Constants.MINECRAFT.player;
+        MultiPlayerGameMode gameMode = Constants.MINECRAFT.gameMode;
 
-        Inventory inventory = Constants.PLAYER.getInventory();
+        if (!isMenuOpen || player == null || gameMode == null || player.isSpectator()) return;
+        if (hoveredSlot < 0 || hoveredSlot >= Inventory.getSelectionSize()) return;
+        if (player.containerMenu != player.inventoryMenu) return;
 
-        ItemStack fromSlot = inventory.getItem(hoveredSlot);
-        ItemStack currentOffhand = Constants.PLAYER.getItemBySlot(EquipmentSlot.OFFHAND);
-
-        inventory.setItem(hoveredSlot, currentOffhand);
-        Constants.PLAYER.setItemSlot(EquipmentSlot.OFFHAND, fromSlot);
-
+        gameMode.handleContainerInput(
+            player.inventoryMenu.containerId,
+            InventoryMenu.USE_ROW_SLOT_START + hoveredSlot,
+            Inventory.SLOT_OFFHAND,
+            ContainerInput.SWAP,
+            player
+        );
     }
 
     public static void handleOpenMenuKeyBehaviour(boolean isPressed) {

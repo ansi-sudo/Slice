@@ -41,15 +41,6 @@ public class KeyBindings {
         CATEGORY_OBJECT
     );
 
-    @Nonnull
-    public static final KeyMapping SWAP_TO_OFFHAND = new KeyMapping(
-        "key.slice.swap_to_offhand",
-        KeyConflictContext.GUI,
-        InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_F,
-        CATEGORY_OBJECT
-    );
-
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
         if(!canHandleKeyBind) return;
@@ -63,10 +54,6 @@ public class KeyBindings {
             else if (event.getAction() == InputConstants.RELEASE) {
                 RadialMenuHandler.handleOpenMenuKeyBehaviour(false);
             }
-        }
-
-        if (SWAP_TO_OFFHAND.getKey().getType() == InputConstants.Type.KEYBOARD && event.getKey() == SWAP_TO_OFFHAND.getKey().getValue() && event.getAction() == InputConstants.PRESS) {
-            RadialMenuHandler.handleOffhandSwap();
         }
     }
 
@@ -105,7 +92,6 @@ public class KeyBindings {
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_RADIAL_MENU);
         event.register(CLICK_TO_SELECT);
-        event.register(SWAP_TO_OFFHAND);
     }
 
 }

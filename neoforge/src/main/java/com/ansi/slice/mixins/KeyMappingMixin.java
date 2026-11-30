@@ -1,6 +1,7 @@
 package com.ansi.slice.mixins;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -14,15 +15,17 @@ import net.minecraft.client.KeyMapping;
 @Mixin(KeyMapping.class)
 public class KeyMappingMixin {
 
+    @Shadow private int clickCount;
+
     @Inject(method = "consumeClick", at = @At("HEAD"), cancellable = true)
     private void preventConsumeClick(CallbackInfoReturnable<Boolean> cir) {
-        if (RadialMenuHandler.isMenuOpen) {
-            KeyMapping self = (KeyMapping) (Object) this;
+        if (!RadialMenuHandler.isMenuOpen) return;
 
-            if (self != KeyBindings.CLICK_TO_SELECT) cir.setReturnValue(false);
+        KeyMapping self = (KeyMapping) (Object) this;
+        if (self == KeyBindings.CLICK_TO_SELECT || self == Constants.MINECRAFT.options.keySwapOffhand) return;
 
-            if (self == Constants.MINECRAFT.options.keySwapOffhand && RadialMenuHandler.isMenuOpen) cir.setReturnValue(false);
-        }
+        clickCount = 0;
+        cir.setReturnValue(false);
     }
 
     @Inject(method = "isDown", at = @At("HEAD"), cancellable = true)
