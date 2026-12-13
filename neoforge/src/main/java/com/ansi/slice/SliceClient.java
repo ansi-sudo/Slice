@@ -52,7 +52,7 @@ public class SliceClient {
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Post event) {
         if (RadialMenuHandler.isMenuOpen && renderer != null)
-            SliceClient.renderer.render(event.getGuiGraphics(), event.getPartialTick());
+            SliceClient.renderer.render(event.getGuiGraphics(), Constants.MINECRAFT.getDeltaTracker());
     }
 
 

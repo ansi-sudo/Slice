@@ -128,16 +128,6 @@ public class RadialMenuRendererHelper {
         return (GlobalConfig.BACKGROUND_OPACITY << 24) | (baseColor & 0xFFFFFF);
     }
 
-    // Mouse projection
-
-    public static double projectMouseX(double rawX, int cachedScreenWidth, int screenWidth, int centerX) {
-        return rawX * cachedScreenWidth / screenWidth - centerX;
-    }
-
-    public static double projectMouseY(double rawY, int cachedScreenHeight, int screenHeight, int centerY) {
-        return rawY * cachedScreenHeight / screenHeight - centerY;
-    }
-
     // Slot state
 
     public static boolean isSlotActive(SlotPosition pos) {

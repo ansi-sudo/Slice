@@ -27,8 +27,8 @@ public class SliceClient implements ClientModInitializer {
         HudElementRegistry.attachElementBefore(
             VanillaHudElements.CHAT,
             Identifier.fromNamespaceAndPath("slice", "radial_menu"),
-            (graphics, tickCounter) -> {
-                if (renderer != null) renderer.render(graphics, tickCounter);
+            graphics -> {
+                if (renderer != null) renderer.render(graphics, graphics.deltaTracker());
             }
         );
 

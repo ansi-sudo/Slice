@@ -45,7 +45,7 @@ public class KeyBindings {
 
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
-        if(!canHandleKeyBind) return;
+        if (!canHandleKeyBind || Constants.MINECRAFT.gui.screen() != null) return;
 
         if (OPEN_RADIAL_MENU.getKey().getType() == InputConstants.Type.KEYBOARD && event.getKey() == OPEN_RADIAL_MENU.getKey().getValue()) {
 
@@ -61,7 +61,7 @@ public class KeyBindings {
 
     @SubscribeEvent
     public static boolean onMouseInput(InputEvent.MouseButton.Pre event) {
-        if(!canHandleKeyBind) return false;
+        if (!canHandleKeyBind || Constants.MINECRAFT.gui.screen() != null) return false;
 
         if (OPEN_RADIAL_MENU.getKey().getType() == InputConstants.Type.MOUSE && event.getButton() == OPEN_RADIAL_MENU.getKey().getValue()) {
 
@@ -95,7 +95,7 @@ public class KeyBindings {
 
     @SubscribeEvent
     public static boolean onMouseInput(InputEvent.MouseScrollingEvent event) {
-        if(!canHandleKeyBind) return false;
+        if (!canHandleKeyBind || Constants.MINECRAFT.gui.screen() != null) return false;
 
         if (GlobalConfig.DISABLE_HOTBAR_SCROLLING) {
             return true;

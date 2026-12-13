@@ -10,7 +10,7 @@ import com.ansi.slice.helpers.RadialMenuRendererHelper;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -19,27 +19,15 @@ public class RadialMenuRenderer {
     public volatile boolean isRendering = false;
     public boolean hasRenderedOnce = false;
 
-    @SuppressWarnings("unused")
-    private double cursorX = -1;
-    @SuppressWarnings("unused")
-    private double cursorY = -1;
-
     public RadialMenuRendererHelper helper = new RadialMenuRendererHelper();
     TexturePackCustomValues jsonConfig = new TexturePackCustomValues();
 
     public void onMenuOpen() {
         RadialMenuHandler.hoveredSlot = -1;
-
-        if (Constants.MINECRAFT.mouseHandler != null) {
-            cursorX = Constants.MINECRAFT.mouseHandler.xpos();
-            cursorY = Constants.MINECRAFT.mouseHandler.ypos();
-        }
     }
 
     public void onMenuClose() {
         helper.clearCache();
-        cursorX = -1;
-        cursorY = -1;
     }
 
     public void render(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
@@ -50,13 +38,9 @@ public class RadialMenuRenderer {
             if (helper.cachedVisibleSlots.length == 0) return;
         }
 
-        double mouseX = RadialMenuRendererHelper.projectMouseX(
-            Constants.MINECRAFT.mouseHandler.xpos(), helper.cachedScreenWidth,
-            Constants.MINECRAFT.getWindow().getScreenWidth(), helper.cachedCenterX);
+        double mouseX = Constants.MINECRAFT.mouseHandler.getScaledXPos(Constants.MINECRAFT.getWindow()) - helper.cachedCenterX;
 
-        double mouseY = RadialMenuRendererHelper.projectMouseY(
-            Constants.MINECRAFT.mouseHandler.ypos(), helper.cachedScreenHeight,
-            Constants.MINECRAFT.getWindow().getScreenHeight(), helper.cachedCenterY);
+        double mouseY = Constants.MINECRAFT.mouseHandler.getScaledYPos(Constants.MINECRAFT.getWindow()) - helper.cachedCenterY;
 
         boolean cursorInSelectionArea = RadialMenuHelper.isCursorInSelectionArea(mouseX, mouseY);
 
@@ -97,7 +81,7 @@ public class RadialMenuRenderer {
             Constants.SLOT_TEXTURE;
 
         graphics.blit(
-            Objects.requireNonNull(RenderPipelines.GUI_TEXTURED),
+            Objects.requireNonNull(GuiPipeline.TEXTURED),
             Objects.requireNonNull(tex),
             x - GlobalConfig.SLOT_SIZE / 2, y - GlobalConfig.SLOT_SIZE / 2,
             0F, 0F, GlobalConfig.SLOT_SIZE, GlobalConfig.SLOT_SIZE,

@@ -61,14 +61,6 @@ public class SliceClient {
             if (RadialMenuHandler.isMenuOpen && event.getScreen() != null) {
                 RadialMenuHandler.closeMenu();
             }
-            allowKeyBindHandling(false);
-        }
-
-        @SubscribeEvent
-        public static void onScreenClose(ScreenEvent.Closing event) {
-            if (renderer != null) {
-                allowKeyBindHandling(true);
-            }
         }
 
         @SubscribeEvent
