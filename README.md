@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://modrinth.com/mod/slice/versions?l=neoforge"><img alt="neoforge" src="https://github.com/intergrav/devins-badges/blob/8494ec1ac495cfb481dc7e458356325510933eb0/assets/cozy/supported/neoforge_vector.svg?raw=true"></a>
   <a href="https://modrinth.com/mod/slice/versions?l=forge"><img alt="forge" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/forge_vector.svg"></a>
-  <a href="https://modrinth.com/mod/slice/versions?l=fabric"><img alt="forge" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a>
-  <a href="https://modrinth.com/mod/slice/versions?l=quilt"><img alt="forge" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/quilt_vector.svg"></a>
+  <a href="https://modrinth.com/mod/slice/versions?l=fabric"><img alt="fabric" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg"></a>
+  <a href="https://modrinth.com/mod/slice/versions?l=quilt"><img alt="quilt" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/quilt_vector.svg"></a>
 </p>
 
 ## Features
@@ -22,6 +22,7 @@
 - Multiple interaction modes (toggle menu or click-to-select item)
 - Configurable inner and outer deadzones
 - Hotbar scrolling toggle
+- Swap the hovered item to your off-hand with the vanilla `Swap Item With Offhand` key
 - Custom texture pack support
 
 ## Screenshots
@@ -31,7 +32,7 @@
 
 ## Supported Versions
 > ✅ - Supported, ❌ - Unsupported, 🔍 - Planned / In development, ⭐ - Long-term maintained
-<br> Minimum loader versions are in the same order as the loaders in the `Loaders` column. <br> `Latest Slice version` doesn't refer to the latest ***published*** version. Check the [Modrinth page](https://modrinth.com/mod/slice) for the latest available version.<br> Main development currently resides on version **`26.2`**. Why? idk
+<br> Minimum loader versions are in the same order as the loaders in the `Loaders` column. <br> `Latest Slice version` doesn't refer to the latest ***published*** version. Check the [Modrinth page](https://modrinth.com/mod/slice) for the latest available version.<br> Main development currently resides on version **`26.4`**.
 
 <table>
     <th>Version</th>
@@ -39,6 +40,24 @@
     <th>Loaders</th>
     <th>Minimum required version</th>
     <th>Latest Slice version</th>
+    <tr><td>26.4</td>  <td>✅</td>
+        <td>
+          <img width="35" src="https://github.com/intergrav/devins-badges/blob/8494ec1ac495cfb481dc7e458356325510933eb0/assets/cozy-minimal/supported/neoforge_vector.svg?raw=true"> 
+          <img width="35" src="https://badges.penpow.dev/badges/supported/forge/cozy-minimal.svg"> 
+          <img width="35" src="https://badges.penpow.dev/badges/supported/fabric/cozy-minimal.svg">
+        </td>
+        <td><code>26.4.0.0-beta</code>, <code>67.0.0</code>, <code>0.19.5</code></td>
+        <td><code>1.2.0</code></td>
+    </tr>
+    <tr><td>26.3</td>  <td>✅</td>
+        <td>
+          <img width="35" src="https://github.com/intergrav/devins-badges/blob/8494ec1ac495cfb481dc7e458356325510933eb0/assets/cozy-minimal/supported/neoforge_vector.svg?raw=true"> 
+          <img width="35" src="https://badges.penpow.dev/badges/supported/forge/cozy-minimal.svg"> 
+          <img width="35" src="https://badges.penpow.dev/badges/supported/fabric/cozy-minimal.svg">
+        </td>
+        <td><code>26.3.0.0-beta</code>, <code>66.0.0</code>, <code>0.19.3</code></td>
+        <td><code>1.2.0</code></td>
+    </tr>
     <tr><td>26.2</td>  <td>✅</td>
         <td>
           <img width="35" src="https://github.com/intergrav/devins-badges/blob/8494ec1ac495cfb481dc7e458356325510933eb0/assets/cozy-minimal/supported/neoforge_vector.svg?raw=true"> 
@@ -194,6 +213,8 @@
   <table>
     <th>Minecraft version</th>
     <th>Minimum FabricAPI version</th>
+    <tr><td>26.4</td><td><code>0.169.2+26.4</code></td></tr>
+    <tr><td>26.3</td><td><code>0.160.5+26.3</code></td></tr>
     <tr><td>26.2</td><td><code>0.152.1+26.2</code></td></tr>
     <tr><td>26.1.2</td><td><code>0.145.4+26.1.2</code></td></tr>
     <tr><td>26.1.1</td><td><code>0.144.0+26.1</code></td></tr>
@@ -233,18 +254,20 @@ Main Menu > Mods > *Select Slice* > Config
 ### <img width="20" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/supported/forge_vector.svg"> Forge
 I cannot be bothered to implement a config screen for Forge. Please just edit the config file yourself.
 
+On 26.1.1 and newer the file is called `slice-client.toml`. On 26.1 and older it is `slice-common.toml`.
+
 #### <img width="15" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/modrinth_vector.svg"> Modrinth
 
 ```
-Profile > (⋮) button > Open folder > (Explorer) config > (Explorer) slice-common.toml
+Profile > (⋮) button > Open folder > (Explorer) config > (Explorer) slice-client.toml
 ```
 
 #### <img width="15" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/social/github-plural_vector.svg"> Stock launcher
 ```
-(File Explorer) %appdata% > .minecraft > config > slice-common.toml
+(File Explorer) %appdata% > .minecraft > config > slice-client.toml
 ```
 
-Save the file and use `/slice reloadClient` to reload the config file.
+Save the file and use `/slice reloadConfig` to reload the config file.
 
 ### <img width="20" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/supported/fabric_vector.svg"> Fabric
 Download [Mod Menu](https://modrinth.com/mod/modmenu) and use their config menu instead.
