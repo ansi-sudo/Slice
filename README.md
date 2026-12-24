@@ -222,7 +222,7 @@
   <table>
     <th>Minecraft version</th>
     <th>Minimum FabricAPI version</th>
-    <tr><td>26.4.1</td><td><code>0.169.2+26.4</code></td></tr>
+    <tr><td>26.4.1</td><td><code>0.169.5+26.4.1</code></td></tr>
     <tr><td>26.4</td><td><code>0.169.2+26.4</code></td></tr>
     <tr><td>26.3</td><td><code>0.160.5+26.3</code></td></tr>
     <tr><td>26.2</td><td><code>0.152.1+26.2</code></td></tr>
