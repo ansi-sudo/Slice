@@ -1,4 +1,0 @@
-- Remove the `Swap to offhand` keybind in favour of the vanilla `Swap Item With Offhand` keybind
-- Fix suppressed inputs being queued while the menu is open and firing once it closes
-- The config is now registered as a client config, so it is saved as `slice-client.toml` instead of `slice-common.toml`
-- Add a separate mod icon and banner for the mod list

@@ -1,3 +1,0 @@
-- Swapping the hovered slot to the off-hand now uses the vanilla `Swap Item With Offhand` keybind instead of a separate `Swap to offhand` keybind
-- Fix item duplication when swapping the hovered slot to the off-hand (the swap is now handled by the server)
-- Fix key presses made while the menu was open being triggered after it closes
